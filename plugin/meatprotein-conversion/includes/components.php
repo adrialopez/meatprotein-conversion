@@ -460,13 +460,27 @@ add_filter(
 );
 
 /**
- * Precio de referencia del pack: el precio normal de las 10 bandejas más lo que vale el regalo.
+ * Precio tachado escrito a mano en la ficha del pack.
+ *
+ * @return float 0 = automático.
+ */
+function mpc_pack_manual_reference() {
+	$packs = function_exists( 'mpc_get_packs' ) ? mpc_get_packs() : array();
+	return $packs ? max( 0.0, (float) get_post_meta( $packs[0]->get_id(), '_mpc_ref_price', true ) ) : 0.0;
+}
+
+/**
+ * Precio de referencia del pack: el escrito a mano en la ficha o, si está vacío, el precio normal de las 10 bandejas más lo que vale el regalo.
  * Solo afecta a lo que se muestra (tachado, «ahorras», porcentaje); el precio guardado del producto no cambia.
  *
  * @param float $reg Precio normal del pack en la tienda.
  * @return float
  */
 function mpc_pack_reference_price( $reg ) {
+	$manual = mpc_pack_manual_reference();
+	if ( $manual > 0 ) {
+		return $manual;
+	}
 	$gids = function_exists( 'mpc_gift_ids' ) ? mpc_gift_ids() : array();
 	$gift = $gids ? wc_get_product( (int) $gids[0] ) : null;
 	$bonus = function_exists( 'mpc_bonus_value' ) ? mpc_bonus_value() : 0.0;

@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.33.0
+
+- Precio tachado del pack editable en el cuadro «Regalos y extras del pack»; vacio = automatico.
+
 ## 0.32.0
 
 - El pack puede quedarse sin bandeja de regalo (cuadro del pack vacio): se ocultan la tarjeta y el atributo en carrito y pedido, y los textos dejan de prometerla. Cada pedido con bandeja guarda su nombre.

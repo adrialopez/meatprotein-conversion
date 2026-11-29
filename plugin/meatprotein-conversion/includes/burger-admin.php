@@ -560,6 +560,10 @@ function mpc_gift_box( $post ) {
 		$raw = trim( (string) mpc_opt( 'gift_product' ) );
 	}
 	$ids = array_filter( array_map( 'intval', preg_split( '/[\s,;]+/', $raw ) ) );
+	$vars   = wc_get_product( $post->ID )->get_available_variations();
+	$manual = (string) get_post_meta( $post->ID, '_mpc_ref_price', true );
+	echo '<h4 style="margin:4px 0">Precio tachado (precio sin descuento)</h4><p><input type="text" inputmode="decimal" name="mpc_ref_price" value="' . esc_attr( wc_format_localized_price( $manual ) ) . '" placeholder="Automático" style="width:140px"> €</p>';
+	echo '<p class="description">Déjalo vacío para que se calcule solo (precio normal del pack más el valor de los regalos). Si escribes una cifra, se muestra esa y no cambia aunque cambien los regalos. Debe ser mayor que el precio de venta' . ( $vars ? ' (' . esc_html( wc_format_localized_price( $vars[0]['display_price'] ) ) . ' €)' : '' ) . '. El precio de venta se cambia en Datos del producto.' . ( ! $manual && $vars ? ' Ahora se muestra: <strong>' . esc_html( wc_format_localized_price( number_format( (float) $vars[0]['display_regular_price'], 2, '.', '' ) ) ) . ' €</strong>.' : '' ) . '</p><hr>';
 	echo '<h4 style="margin:4px 0">Regalo 1</h4><p class="description">Producto que se regala con cada pack. Su stock se descuenta solo. Con una opción va incluido; con dos o más (hasta 5), el cliente elige.</p>';
 	echo '<p><label>Qué es (texto que ve el cliente)<br><input type="text" name="mpc_gift_label" value="' . esc_attr( mpc_bonus_cfg()['label1'] ) . '" placeholder="bandeja" style="width:100%;max-width:420px"></label></p>';
 	echo '<select class="wc-product-search" multiple="multiple" style="width:100%" name="mpc_gift_ids[]" data-maximum-selection-length="5" data-placeholder="Busca un producto…" data-action="woocommerce_json_search_products" data-exclude_type="variable">';
@@ -609,6 +613,15 @@ add_action(
 		}
 		$ids = isset( $_POST['mpc_gift_ids'] ) ? array_slice( array_filter( array_map( 'absint', (array) wp_unslash( $_POST['mpc_gift_ids'] ) ) ), 0, 5 ) : array();
 		update_post_meta( $post_id, '_mpc_gift_ids', implode( ',', $ids ) );
+		if ( isset( $_POST['mpc_ref_price'] ) ) {
+			$ref = (float) wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['mpc_ref_price'] ) ) );
+			if ( $ref > 0 ) {
+				update_post_meta( $post_id, '_mpc_ref_price', wc_format_decimal( $ref, 2 ) );
+			} else {
+				delete_post_meta( $post_id, '_mpc_ref_price' );
+			}
+			do_action( 'litespeed_purge_all' );
+		}
 		foreach ( array( 'step_salsa', 'step_pan', 'step_queso' ) as $k ) {
 			$sel = isset( $_POST[ 'mpc_' . $k ] ) ? array_filter( array_map( 'absint', (array) wp_unslash( $_POST[ 'mpc_' . $k ] ) ) ) : array();
 			update_post_meta( $post_id, '_mpc_' . $k, implode( ',', $sel ) );
