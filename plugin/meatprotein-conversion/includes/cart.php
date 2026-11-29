@@ -175,6 +175,9 @@ add_filter(
 					$gid  = isset( $item['mpc_gift'] ) ? (int) $item['mpc_gift'] : 0;
 					$gids = function_exists( 'mpc_gift_ids' ) ? mpc_gift_ids() : array();
 					$gid  = $gid ? $gid : ( $gids ? (int) $gids[0] : 0 );
+					if ( ! $gid ) {
+						continue; // Sin bandeja de regalo en esta promo.
+					}
 					$name = $gid ? mpc_nice_name( get_the_title( $gid ) ) : mb_convert_case( mb_strtolower( wp_strip_all_tags( (string) $row['key'] ) ), MB_CASE_TITLE, 'UTF-8' );
 					$row  = array(
 						'key'   => 'Regalo',
@@ -274,8 +277,11 @@ add_filter(
 		if ( ! mpc_is_gift_meta( $meta ) ) {
 			return $value;
 		}
-		$ids  = function_exists( 'mpc_gift_ids' ) ? mpc_gift_ids() : array();
-		$name = $ids ? mpc_nice_name( get_the_title( $ids[0] ) ) : '';
+		$name = $item instanceof WC_Order_Item ? (string) $item->get_meta( '_mpc_gift_name' ) : '';
+		if ( ! $name ) {
+			$ids  = function_exists( 'mpc_gift_ids' ) ? mpc_gift_ids() : array();
+			$name = $ids ? mpc_nice_name( get_the_title( $ids[0] ) ) : '';
+		}
 		if ( ! $name ) {
 			return $value;
 		}

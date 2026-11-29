@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.32.0
+
+- El pack puede quedarse sin bandeja de regalo (cuadro del pack vacio): se ocultan la tarjeta y el atributo en carrito y pedido, y los textos dejan de prometerla. Cada pedido con bandeja guarda su nombre.
+
 ## 0.31.0
 
 - Nuevo `includes/analytics-server.php`: la compra se envia tambien a GA4 desde el servidor (Measurement Protocol) 10 minutos despues del pago, solo con consentimiento de analitica y respetando a quien excluye Site Kit. Mismo transaction_id, GA4 descarta la repetida. Secreto de la API en WooCommerce > Conversion > Medicion; sin el no se envia nada.

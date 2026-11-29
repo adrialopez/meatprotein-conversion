@@ -400,7 +400,7 @@ function mpc_write_llms() {
 	$L   .= "- Envío: transporte refrigerado con SEUR. Entrega antes de las 14:00 en Península y Portugal; pedidos antes de las 13:00 para el envío según el calendario habitual. No se envía a Baleares, Canarias, Ceuta ni Melilla.\n- Envío gratis a la Península con el pack de 10 bandejas.\n- Pago con tarjeta, Bizum, Apple Pay, Google Pay y PayPal.\n- Formato de las hamburguesas: bandeja de 400 g con 4 hamburguesas de 100 g.\n";
 	$L   .= "- Calidad: todas las hamburguesas y albóndigas son de alto contenido en proteínas (más del 20 % de la energía procede de las proteínas) y las que llevan el sello \"Bajo en grasa\" tienen 3 g de grasa o menos por 100 g. Sin sulfitos, colorantes ni conservantes añadidos, salvo indicación en la ficha.\n";
 	$L   .= "- Cada ficha de producto incluye ingredientes, alérgenos e información nutricional por 100 g, tal como figura en la etiqueta.\n\n";
-	$L   .= "## Packs\n\n- [Pack de 10 bandejas de hamburguesas, envío gratis](" . $base . "/pack-10-bandejas-hamburguesas/): elige 10 bandejas entre todos los sabores y recibe una de regalo.\n\n## Hamburguesas y albóndigas por tipo de carne (proteína y energía por 100 g)\n";
+	$L   .= "## Packs\n\n- [Pack de 10 bandejas de hamburguesas, envío gratis](" . $base . "/pack-10-bandejas-hamburguesas/): elige 10 bandejas entre todos los sabores" . ( mpc_gift_ids() ? ' y recibe una de regalo' : '' ) . ".\n\n## Hamburguesas y albóndigas por tipo de carne (proteína y energía por 100 g)\n";
 	$parent = get_term_by( 'slug', 'hamburguesas', 'product_cat' );
 	$kids   = $parent ? get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $parent->term_id, 'hide_empty' => true ) ) : array();
 	foreach ( (array) $kids as $term ) {

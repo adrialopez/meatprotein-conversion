@@ -331,10 +331,32 @@ add_action(
 		if ( $miss ) {
 			$item->add_meta_data( '_mpc_unmapped', $miss );
 		}
+		mpc_gift_attribute_meta( $item );
 	},
 	10,
 	3
 );
+
+/**
+ * El atributo «regalo» del pack sigue en el producto aunque no haya bandeja de regalo (quitarlo vaciaría los carritos
+ * abiertos). Con regalo, el pedido guarda su nombre para que no cambie si luego cambia la promo; sin regalo, se borra.
+ *
+ * @param WC_Order_Item_Product $item Línea del pedido.
+ */
+function mpc_gift_attribute_meta( $item ) {
+	foreach ( $item->get_meta_data() as $meta ) {
+		if ( ! mpc_is_gift_meta( $meta ) ) {
+			continue;
+		}
+		$ids = mpc_gift_ids();
+		if ( $ids ) {
+			$item->add_meta_data( '_mpc_gift_name', mpc_nice_name( get_the_title( $ids[0] ) ), true );
+		} else {
+			$item->delete_meta_data( $meta->key );
+		}
+		return;
+	}
+}
 
 add_action(
 	'woocommerce_after_order_itemmeta',

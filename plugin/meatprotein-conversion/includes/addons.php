@@ -407,7 +407,7 @@ add_action(
 			}
 			if ( mpc_gift_multi() ) {
 				$out .= mpc_gift_pick_html( mpc_gift_choices() );
-			} elseif ( $extras ) {
+			} elseif ( $extras && ( $gids || ! mpc_bonus_picks() ) ) {
 				$gp   = $gids ? wc_get_product( (int) $gids[0] ) : null;
 				$out .= '<section class="mpc-q mpc-q--gift"><h3 class="mpc-q__t">Tu regalo <small>Incluido en el pack</small></h3><div class="mpc-cards"><div class="mpc-card mpc-card--gift"><span class="mpc-card__img">' . ( $gp ? wp_kses_post( $gp->get_image( 'woocommerce_thumbnail', array( 'alt' => '' ) ) ) : '<span class="mpc-gift__ico">' . mpc_icon( 'ship' ) . '</span>' ) . '<span class="mpc-card__ribbon">Gratis</span></span><span class="mpc-card__name">' . esc_html( mb_strtoupper( mb_substr( $extras[0], 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $extras[0], 1, null, 'UTF-8' ) ) . '</span><span class="mpc-card__price is-free">Incluido</span></div></div></section>';
 			}
